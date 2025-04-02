@@ -7,4 +7,12 @@ The images are created from `logo*.svg` files.
 
 ## Build
 
-Just run `make`.
+Insall image conversion tools:
+
+    brew update
+    brew install librsvg
+    brew install imagemagick
+
+Generate images:
+
+    make

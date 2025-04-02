@@ -18,8 +18,10 @@ PNG_1024 = $(patsubst %.svg,1024/%.png,$(SVG))
 
 WALLET_COLOUR = \#323743FF
 
-ALL = ico/logo.ico \
-      ico/logo-dark.ico \
+ALL = favicon/favicon.ico \
+      favicon/favicon-dark.ico \
+			favicon/favicon.svg \
+			favicon/apple-touch-icon.png \
 			mstile/mstile-150x150.png \
 			mstile/mstile-dark-150x150.png \
 			apple-wallet/icon.png \
@@ -47,13 +49,17 @@ default: $(ALL)
 	@mkdir -p $(@D)
 	rsvg-convert --keep-aspect-ratio --height $(@D) --format png $< > $@
 
-ico/logo.ico: 16/logo.png 32/logo.png
+favicon/favicon.ico: 16/logo.png 32/logo.png
 	@mkdir -p $(@D)
 	convert $^ $@
 
-ico/logo-dark.ico: 16/logo-dark.png 32/logo-dark.png
+favicon/favicon-dark.ico: 16/logo-dark.png 32/logo-dark.png
 	@mkdir -p $(@D)
 	convert $^ $@
+
+favicon/apple-touch-icon.png: 180/logo.png
+	@mkdir -p $(@D)
+	cp $^ $@
 
 mstile/mstile-150x150.png: 72/logo.png
 	@mkdir -p $(@D)
