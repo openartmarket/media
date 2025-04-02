@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<svg fill="none" viewBox="0 0 32 32" version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg">
+  <title>Open Art Market</title>
+  <g>
+    <rect width="32" height="32" fill="#000" rx="8"/>
+    <path fill="#D0D5DD" d="M15.961 0h.078v32h-.078V0Z"/>
+    <path fill="#D0D5DD" d="M32 15.96v.079H0v-.078h32Z"/>
+    <path fill="#D0D5DD" d="M26.602 0h.078v32h-.078V0ZM10.64 0h.078v32h-.077V0Zm10.642 0h.077v32h-.078V0ZM5.32 0h.078v32H5.32V0Z"/>
+    <path fill="#D0D5DD" d="M32 26.602v.077H0v-.077h32Zm0-15.962v.078H0v-.077h32Zm0 10.641v.078H0v-.078h32ZM32 5.32v.078H0V5.32h32Z"/>
+    <path fill="#fff" d="M16 27.108c-3.912 0-4.077-2.333-4.077-11.246 0-8.88.165-11.57 4.077-11.57 3.88 0 4.01 2.69 4.01 11.57 0 8.913-.13 11.246-4.01 11.246ZM16 4C8.767 4 4 9.445 4 15.862 4 22.312 8.767 27.4 16 27.4s12-5.088 12-11.538C28 9.445 23.233 4 16 4Z"/>
+  </g>
+  <rect width="31.8" height="31.8" x=".1" y=".1" stroke="#D0D5DD" stroke-width=".2" rx="7.9"/>
+</svg>
