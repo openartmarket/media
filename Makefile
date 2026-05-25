@@ -55,11 +55,11 @@ favicon/favicon.svg: logo.svg
 
 favicon/favicon.ico: 16/logo.png 32/logo.png
 	@mkdir -p $(@D)
-	convert $^ $@
+	magick $^ $@
 
 favicon/favicon-dark.ico: 16/logo-dark.png 32/logo-dark.png
 	@mkdir -p $(@D)
-	convert $^ $@
+	magick $^ $@
 
 favicon/apple-touch-icon.png: 180/logo.png
 	@mkdir -p $(@D)
@@ -67,11 +67,11 @@ favicon/apple-touch-icon.png: 180/logo.png
 
 mstile/mstile-150x150.png: 72/logo.png
 	@mkdir -p $(@D)
-	convert -background transparent -gravity center -extent 150x150 $^ $@
+	magick -background transparent -gravity center $^ -extent 150x150 $@
 
 mstile/mstile-dark-150x150.png: 72/logo-dark.png
 	@mkdir -p $(@D)
-	convert -background transparent -gravity center -extent 150x150 $^ $@
+	magick -background transparent -gravity center $^ -extent 150x150 $@
 
 apple-wallet/icon.png: 29/logo-dark.png
 	@mkdir -p $(@D)
@@ -83,11 +83,11 @@ apple-wallet/icon@2x.png: 58/logo-dark.png
 
 apple-wallet/logo.png: 48/logo-with-text-dark.png
 	@mkdir -p $(@D)
-	convert -background transparent -extent 160x50-1-1 $^ $@
+	magick -background transparent $^ -extent 160x50-1-1 $@
 
 apple-wallet/logo@2x.png: 96/logo-with-text-dark.png
 	@mkdir -p $(@D)
-	convert -background transparent -extent 320x100-2-2 $^ $@
+	magick -background transparent $^ -extent 320x100-2-2 $@
 
 clean:
 	rm -rf $(ALL)
