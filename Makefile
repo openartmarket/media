@@ -49,6 +49,10 @@ default: $(ALL)
 	@mkdir -p $(@D)
 	rsvg-convert --keep-aspect-ratio --height $(@D) --format png $< > $@
 
+favicon/favicon.svg: logo.svg
+	@mkdir -p $(@D)
+	cp $< $@
+
 favicon/favicon.ico: 16/logo.png 32/logo.png
 	@mkdir -p $(@D)
 	convert $^ $@
