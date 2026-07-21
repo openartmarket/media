@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Mobile app icon — iOS "dark" appearance (iOS 18+).
+
+  Unlike the light and tinted variants, this one keeps a transparent
+  background: the system composites it over its own dark gradient, so painting
+  our own black plate here would flatten that effect. Expo preserves alpha for
+  the dark variant only.
+-->
+<svg fill="none" viewBox="0 0 32 32" version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg">
+  <title>Open Art Market</title>
+  <path fill="#fff" d="M16 27.408c-3.912 0-4.08-2.333-4.08-11.246 0-8.88.165-11.57 4.08-11.57 3.88 0 4.01 2.69 4.01 11.57 0 8.913-.13 11.246-4.01 11.246ZM16 4c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12Z"/>
+</svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Android adaptive icon — background layer.
+
+  A flat black plate. The launcher clips this to whatever mask the device uses
+  (circle, squircle, teardrop) and parallaxes it against the foreground, so it
+  must stay edge-to-edge and featureless.
+-->
+<svg viewBox="0 0 32 32" version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg">
+  <title>Open Art Market</title>
+  <rect width="32" height="32" fill="#000"/>
+</svg>

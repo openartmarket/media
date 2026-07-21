@@ -1,4 +1,7 @@
-SVG = $(wildcard *.svg)
+# app-icon*.svg are mobile sources, not brand logos: they are square, gridless
+# and sized for launcher masks. They get their own targets (see MOBILE) rather
+# than the 16..1024 matrix every logo is rendered into.
+SVG = $(filter-out app-icon%.svg,$(wildcard *.svg))
 ICO_16  = $(patsubst %.svg,16/%.ico,$(SVG))
 ICO_32  = $(patsubst %.svg,32/%.ico,$(SVG))
 PNG_16  = $(patsubst %.svg,16/%.png,$(SVG))
@@ -17,6 +20,17 @@ PNG_512 = $(patsubst %.svg,512/%.png,$(SVG))
 PNG_1024 = $(patsubst %.svg,1024/%.png,$(SVG))
 
 WALLET_COLOUR = \#323743FF
+
+# Icons for the Coownable React Native app (openartmarket/mobile-app). That
+# repo copies these verbatim — it does no image processing of its own — so
+# every constraint the stores impose has to be satisfied here.
+MOBILE = mobile/icon.png \
+			mobile/icon-dark.png \
+			mobile/icon-tinted.png \
+			mobile/android-icon-foreground.png \
+			mobile/android-icon-background.png \
+			mobile/android-icon-monochrome.png \
+			mobile/favicon.png
 
 ALL = favicon/favicon.ico \
       favicon/favicon-dark.ico \
@@ -41,7 +55,8 @@ ALL = favicon/favicon.ico \
 			$(PNG_180) \
 			$(PNG_192) \
 			$(PNG_512) \
-			$(PNG_1024)
+			$(PNG_1024) \
+			$(MOBILE)
 
 default: $(ALL)
 
@@ -88,6 +103,52 @@ apple-wallet/logo.png: 48/logo-with-text-dark.png
 apple-wallet/logo@2x.png: 96/logo-with-text-dark.png
 	@mkdir -p $(@D)
 	magick -background transparent $^ -extent 320x100-2-2 $@
+
+# --- Mobile app icons -------------------------------------------------------
+#
+# iOS derives every home screen / Settings / Spotlight size from one 1024x1024
+# master, so there is exactly one file per appearance rather than a size matrix.
+# The App Store rejects an icon that carries an alpha channel at all, even a
+# fully opaque one, hence `-alpha remove -alpha off` on the light and tinted
+# variants. The dark variant is the exception: iOS composites it over its own
+# gradient, so its transparency is load-bearing and must survive.
+
+mobile/icon.png: app-icon.svg
+	@mkdir -p $(@D)
+	rsvg-convert --keep-aspect-ratio --height 1024 --format png $< \
+		| magick png:- -background black -alpha remove -alpha off -colorspace sRGB PNG24:$@
+
+mobile/icon-dark.png: app-icon-dark.svg
+	@mkdir -p $(@D)
+	rsvg-convert --keep-aspect-ratio --height 1024 --format png $< > $@
+
+# Grayscale already — the light icon is pure black and white — so iOS can map
+# its luminance straight onto the user's chosen tint.
+mobile/icon-tinted.png: mobile/icon.png
+	@mkdir -p $(@D)
+	cp $< $@
+
+# Android adaptive layers must all share one canvas size; 512 is what the
+# launcher tooling expects for a 108dp icon at xxxhdpi and above.
+mobile/android-icon-foreground.png: app-icon-foreground.svg
+	@mkdir -p $(@D)
+	rsvg-convert --keep-aspect-ratio --height 512 --format png $< > $@
+
+mobile/android-icon-background.png: app-icon-background.svg
+	@mkdir -p $(@D)
+	rsvg-convert --keep-aspect-ratio --height 512 --format png $< \
+		| magick png:- -background black -alpha remove -alpha off -colorspace sRGB PNG24:$@
+
+# Themed ("monochrome") icons are used as a mask: Android keeps the alpha and
+# discards the colour, so the foreground layer doubles as the source.
+mobile/android-icon-monochrome.png: mobile/android-icon-foreground.png
+	@mkdir -p $(@D)
+	cp $< $@
+
+mobile/favicon.png: app-icon.svg
+	@mkdir -p $(@D)
+	rsvg-convert --keep-aspect-ratio --height 48 --format png $< \
+		| magick png:- -background black -alpha remove -alpha off -colorspace sRGB PNG24:$@
 
 clean:
 	rm -rf $(ALL)

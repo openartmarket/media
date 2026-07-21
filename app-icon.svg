@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Mobile app icon — default ("light") appearance, and the source for the iOS
+  "tinted" variant.
+
+  Deliberately different from logo-dark.svg: square corners (iOS and Android
+  apply their own mask, and the App Store rejects icons with transparency or
+  baked-in corners), no #D0D5DD design grid (the hairlines are sub-pixel at
+  home-screen sizes), and no border stroke.
+-->
+<svg fill="none" viewBox="0 0 32 32" version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg">
+  <title>Open Art Market</title>
+  <rect width="32" height="32" fill="#000"/>
+  <path fill="#fff" d="M16 27.408c-3.912 0-4.08-2.333-4.08-11.246 0-8.88.165-11.57 4.08-11.57 3.88 0 4.01 2.69 4.01 11.57 0 8.913-.13 11.246-4.01 11.246ZM16 4c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12Z"/>
+</svg>
