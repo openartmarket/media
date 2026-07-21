@@ -1,7 +1,7 @@
-# app-icon*.svg are mobile sources, not brand logos: they are square, gridless
-# and sized for launcher masks. They get their own targets (see MOBILE) rather
-# than the 16..1024 matrix every logo is rendered into.
-SVG = $(filter-out app-icon%.svg,$(wildcard *.svg))
+# app-*.svg are mobile sources, not brand logos: they are square, gridless and
+# sized for launcher masks and the splash screen. They get their own targets
+# (see MOBILE) rather than the 16..1024 matrix every logo is rendered into.
+SVG = $(filter-out app-%.svg,$(wildcard *.svg))
 ICO_16  = $(patsubst %.svg,16/%.ico,$(SVG))
 ICO_32  = $(patsubst %.svg,32/%.ico,$(SVG))
 PNG_16  = $(patsubst %.svg,16/%.png,$(SVG))
@@ -30,7 +30,8 @@ MOBILE = mobile/icon.png \
 			mobile/android-icon-foreground.png \
 			mobile/android-icon-background.png \
 			mobile/android-icon-monochrome.png \
-			mobile/favicon.png
+			mobile/favicon.png \
+			mobile/splash-icon.png
 
 ALL = favicon/favicon.ico \
       favicon/favicon-dark.ico \
@@ -149,6 +150,13 @@ mobile/favicon.png: app-icon.svg
 	@mkdir -p $(@D)
 	rsvg-convert --keep-aspect-ratio --height 48 --format png $< \
 		| magick png:- -background black -alpha remove -alpha off -colorspace sRGB PNG24:$@
+
+# The splash mark is the one launch asset that must keep its alpha: Expo draws
+# it over the brand's splashBackground colour rather than as a full-bleed tile,
+# so `-alpha remove` would box it in on a black square.
+mobile/splash-icon.png: app-splash.svg
+	@mkdir -p $(@D)
+	rsvg-convert --keep-aspect-ratio --height 960 --format png $< > $@
 
 clean:
 	rm -rf $(ALL)
