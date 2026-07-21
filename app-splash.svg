@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Mobile splash screen mark.
+
+  Unlike the launcher icons this is not a tile: Expo lays it over the brand's
+  splashBackground colour, so it keeps its transparency and paints the glyph in
+  black rather than reversed out of a plate.
+
+  The same circular "O" as app-icon.svg, so the mark does not change shape
+  between the splash and the home screen. It spans 24 units of 32 (75%);
+  scaling by 1.06667 about the centre puts it at 80% of the canvas, matching
+  the launch art this replaces.
+-->
+<svg fill="none" viewBox="0 0 32 32" version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg">
+  <title>Open Art Market</title>
+  <g transform="translate(16 16) scale(1.06667) translate(-16 -16)">
+    <path fill="#000" d="M16 27.408c-3.912 0-4.08-2.333-4.08-11.246 0-8.88.165-11.57 4.08-11.57 3.88 0 4.01 2.69 4.01 11.57 0 8.913-.13 11.246-4.01 11.246ZM16 4c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12Z"/>
+  </g>
+</svg>
